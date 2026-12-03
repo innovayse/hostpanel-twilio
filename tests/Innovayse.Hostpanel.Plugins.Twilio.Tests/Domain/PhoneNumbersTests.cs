@@ -17,10 +17,8 @@ public sealed class PhoneNumbersTests
     [InlineData("+05005550006", false)]
     [InlineData("+1 500 555 0006", false)]
     [InlineData("+1500555000a", false)]
-    [InlineData("+15005550006
-", false)]
-    [InlineData("
-+15005550006", false)]
+    [InlineData("+15005550006\n", false)]
+    [InlineData("\n+15005550006", false)]
     [InlineData("+1", false)]
     [InlineData("", false)]
     [InlineData(null, false)]
