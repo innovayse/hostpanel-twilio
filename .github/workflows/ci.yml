@@ -56,21 +56,13 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.Twilio.dll" dist/twilio/
           cp "$PROJECT_DIR/plugin.json" dist/twilio/
           cp CHANGELOG.md dist/twilio/
-          # The icon and the screenshots are optional until the plugin ships them.
-          expected=3
-          if [ -f "$PROJECT_DIR/assets/icon.png" ]; then
-            mkdir -p dist/twilio/assets
-            cp "$PROJECT_DIR/assets/icon.png" dist/twilio/assets/
-            expected=$((expected + 1))
-          fi
-          if ls screenshots/*.webp >/dev/null 2>&1; then
-            mkdir -p dist/twilio/screenshots
-            cp screenshots/*.webp dist/twilio/screenshots/
-            expected=$((expected + $(ls screenshots/*.webp | wc -l)))
-          fi
+          mkdir -p dist/twilio/assets
+          cp "$PROJECT_DIR/assets/icon.png" dist/twilio/assets/
+          mkdir -p dist/twilio/screenshots
+          cp screenshots/*.webp dist/twilio/screenshots/
           count=$(find dist/twilio -type f | wc -l)
-          if [ "$count" -ne "$expected" ]; then
-            echo "Expected $expected files (the assembly, the manifest, the changelog and the optional icon and screenshots), found $count."
+          if [ "$count" -ne "$((4 + $(ls screenshots/*.webp | wc -l)))" ]; then
+            echo "Expected the assembly, the manifest, the changelog, the icon and the screenshots only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
