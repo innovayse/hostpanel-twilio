@@ -23,7 +23,7 @@ public sealed class RetryDelaysTests
     [Fact]
     public void Before_HonoursRetryAfter()
     {
-        Assert.Equal(TimeSpan.FromSeconds(7), RetryDelays.Before(1, TimeSpan.FromSeconds(7)));
+        Assert.Equal(TimeSpan.FromSeconds(4), RetryDelays.Before(1, TimeSpan.FromSeconds(4)));
     }
 
     /// <summary>A Retry-After above the cap ends the attempts, so a long rate limit is left to the host.</summary>
