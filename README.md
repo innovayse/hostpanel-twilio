@@ -52,6 +52,20 @@ is chosen in the host admin panel under notification channels, not in the plugin
 See [rules/plugin.md](rules/plugin.md). `src/` holds the plugin in `Domain/`, `Application/` and `Infrastructure/`;
 `tests/` mirrors it, with `StubHttpServer` answering the reply bodies of Twilio's API reference.
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mock-ups of this plugin's own Hostpanel screens with generic example data.
+
+## Brand assets
+
+The plugin icon (`src/Innovayse.Hostpanel.Plugins.Twilio/assets/icon.png`), the cover and the screenshots show the
+official Twilio logo, unaltered: the official Twilio mark as the vendor publishes it on its own site, `apple-touch-icon.png` (180 by 180 pixels, from <https://www.twilio.com>); Twilio's brand library (<https://library.twilio.com/guidelines/>, see <https://www.twilio.com/en-us/legal/logo-use>) needs a script-driven portal that automated requests cannot read, so the site icon was taken, <https://www.twilio.com/content/dam/twilio-com/core-assets/social/apple-touch-icon.png>.
+The icon is that file byte for byte, and the design sources in `design/` embed the same bytes inside a tile that only
+sets position and size. `BrandAssetsTests` pins the SHA-256 of the file and checks the embedded copies and the WebP
+limits. Twilio name and logo belong to Twilio Inc.; they are used here only to identify the service this plugin connects to and are not licensed under
+this repository's license.
+
 ## Building and releasing
 
 Build and test in a container (see [rules/testing.md](rules/testing.md)). CI (`.github/workflows/ci.yml`) builds with
